@@ -1,0 +1,8 @@
+LOCAL_PATH := $(call my-dir)
+include $(CLEAR_VARS)
+LOCAL_MODULE := GPUDetector
+LOCAL_SRC_FILES := main.cpp mod/logger.cpp
+LOCAL_C_INCLUDES += $(LOCAL_PATH)
+LOCAL_CFLAGS += -O2 -mfloat-abi=softfp -DNDEBUG -std=c++17
+LOCAL_LDLIBS += -llog -lEGL -lGLESv2 -ldl
+include $(BUILD_SHARED_LIBRARY)
